@@ -1,0 +1,11 @@
+Modèle : svm {'C': 10.0, 'gamma': 'scale'}, entraîné sur [101, 102, 103, 104, 105, 106, 107]
+
+=== sujet 108 : 1002 fenêtres ===
+accuracy = 0.890   F1 macro = 0.865
+Activités prédites : walking (141), standing (118), vacuum cleaning (106), lying (103), sitting (99), cycling (98), ironing (92), nordic walking (89), running (67), ascending stairs (40), descending stairs (39), rope jumping (10)
+Exemple (5 premières fenêtres) :
+  vrai = lying              prédit = lying
+  vrai = lying              prédit = lying
+  vrai = lying              prédit = lying
+  vrai = lying              prédit = lying
+  vrai = lying              prédit = lying

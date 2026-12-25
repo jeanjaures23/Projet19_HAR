@@ -1,0 +1,6 @@
+model,cv_score,best_params,n_candidates,search_time_s
+svm,0.9413357564218009,"{'C': 10.0, 'gamma': 'scale'}",6,29.321659999994154
+logistic_regression,0.9335307757195217,{'C': 0.01},4,21.37404769999557
+random_forest,0.9252908078742328,"{'max_features': 'sqrt', 'min_samples_leaf': 1, 'n_estimators': 300}",12,263.0162780000028
+knn,0.9094199189421044,"{'n_neighbors': 5, 'weights': 'distance'}",8,5.426141000003554
+decision_tree,0.7637662992037458,"{'max_depth': 20, 'min_samples_leaf': 20}",12,32.93919759999699

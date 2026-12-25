@@ -1,0 +1,16 @@
+# Données brutes (1,7 Go) et cache : à télécharger, voir README
+data/
+cache/
+downloads/
+
+# Fichiers générés pour le rapport et la présentation
+build/
+*.docx
+*.pptx
+~$*
+RAPPORT.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/

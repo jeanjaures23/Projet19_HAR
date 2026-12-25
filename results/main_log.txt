@@ -1,0 +1,12 @@
+Prétraitement de 7 sujets (25 Hz, fenêtres de 5.12 s)…
+6411 fenêtres, 406 caractéristiques
+Recherche d'hyperparamètres (3 plis groupés par sujet)…
+              model  cv_score                                                          best_params
+                svm  0.941336                                        {'C': 10.0, 'gamma': 'scale'}
+logistic_regression  0.933531                                                          {'C': 0.01}
+      random_forest  0.925291 {'max_features': 'sqrt', 'min_samples_leaf': 1, 'n_estimators': 300}
+                knn  0.909420                            {'n_neighbors': 5, 'weights': 'distance'}
+      decision_tree  0.763766                            {'max_depth': 20, 'min_samples_leaf': 20}
+Modèle retenu : svm {'C': 10.0, 'gamma': 'scale'} (F1 CV = 0.941)
+Modèle sauvegardé : models\best_model.pkl
+{"model": "svm", "params": {"C": 10.0, "gamma": "scale"}}

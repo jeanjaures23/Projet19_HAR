@@ -1,0 +1,58 @@
+# Configuration unique du projet : chemins, données, prétraitement, modèles.
+# Tous les chemins sont relatifs à la racine du projet.
+
+paths:
+  data_dir: data/PAMAP2_Dataset/Protocol   # fichiers subject101.dat ... subject109.dat
+  cache_dir: cache                          # cache binaire des fichiers .dat (.npz)
+  model_path: models/best_model.pkl         # modèle entraîné par main.py
+  results_dir: results
+  figures_dir: figures
+
+data:
+  # Sujet 109 exclu : 1,4 min de données et une seule activité (pli de test inexploitable).
+  subjects: [101, 102, 103, 104, 105, 106, 107, 108]
+  # main.py entraîne sur train_subjects ; test.py évalue sur test_subjects, jamais vus.
+  train_subjects: [101, 102, 103, 104, 105, 106, 107]
+  test_subjects: [108]
+
+# Pipeline retenu pour le modèle final (meilleur compromis de l'étude :
+# F1 identique à 100 Hz avec 4 fois moins de données).
+preprocessing:
+  fill: linear            # linear | ffill | drop
+  filt: none              # none | butter_lp | median | moving_avg
+  cutoff: null            # Hz (butter_lp) ou taille en échantillons (median, moving_avg)
+  gravity_split: false
+  fs: 25                  # Hz après rééchantillonnage
+  resample_method: poly   # poly (anti-repliement) | naive | decimate_iir
+  win_s: 5.12             # durée des fenêtres en secondes (512 points à 100 Hz)
+  overlap: 0.5
+  use_mag: false
+  use_hr: true
+  desync_ms: 0.0          # décalage simulé entre capteurs (expériences uniquement)
+  jitter: false
+  resync: false
+  noise_snr_db: null
+
+# Recherche d'hyperparamètres : validation croisée groupée par sujet sur les sujets
+# d'entraînement (un sujet n'est jamais à la fois en apprentissage et en validation).
+search:
+  cv_folds: 3
+  scoring: f1_macro
+  n_jobs: -1
+  seed: 0
+  models:
+    logistic_regression:
+      C: [0.01, 0.1, 1.0, 10.0]
+    knn:
+      n_neighbors: [3, 5, 11, 21]
+      weights: [uniform, distance]
+    decision_tree:
+      max_depth: [5, 10, 20, null]
+      min_samples_leaf: [1, 5, 20]
+    svm:
+      C: [1.0, 10.0, 100.0]
+      gamma: [scale, 0.001]
+    random_forest:
+      n_estimators: [100, 300]
+      max_features: [sqrt, 0.1]
+      min_samples_leaf: [1, 2, 5]
